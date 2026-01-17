@@ -1,0 +1,63 @@
+import ProjectSidebar from "./components/ProjectsSidebar";
+import NewProject from "./components/NewProject.jsx";
+import NoProjectSelected from "./components/NoProjectSelected.jsx";
+import { useState } from "react";
+function App() {
+  const [projectState, setProjectState] = useState({
+    selectProjectId: undefined,
+    projects: [],
+  });
+  function handleStartAddProject() {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectProjectId: null,
+      };
+    });
+  }
+  function handleCancelProject() {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectProjectId: undefined,
+      };
+    });
+  }
+
+  function handleAddedProject(projectProperties) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectProjectId: null,
+        projects: [
+          ...prevState.projects,
+          { ...projectProperties, id: Math.random() },
+        ],
+      };
+    });
+  }
+  console.log(projectState);
+
+  let content;
+  if (projectState.selectProjectId === null)
+    content = (
+      <NewProject
+        onAddingProject={handleAddedProject}
+        onCancelProject={handleCancelProject}
+      />
+    );
+  else if (projectState.selectProjectId === undefined)
+    content = <NoProjectSelected onAddProject={handleStartAddProject} />;
+
+  return (
+    <main className="h-screen my-8 flex gap-8">
+      <ProjectSidebar
+        projectsProperties={projectState.projects}
+        onAddProject={handleStartAddProject}
+      />
+      {content}
+    </main>
+  );
+}
+
+export default App;

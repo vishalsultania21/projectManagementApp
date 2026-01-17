@@ -23,6 +23,9 @@ export default function NewProject({ onAddingProject, onCancelProject }) {
       description: descriptionValue,
       dueDate: dueDateValue,
     });
+    titleRef.current.value = "";
+    descriptionRef.current.value = "";
+    dueDateRef.current.value = "";
   }
   return (
     <>

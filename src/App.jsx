@@ -2,11 +2,20 @@ import ProjectSidebar from "./components/ProjectsSidebar";
 import NewProject from "./components/NewProject.jsx";
 import NoProjectSelected from "./components/NoProjectSelected.jsx";
 import { useState } from "react";
+import SelectedProject from "./components/SelectedProject.jsx";
 function App() {
   const [projectState, setProjectState] = useState({
     selectProjectId: undefined,
     projects: [],
   });
+  function handleSelectProject(projectId) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectProjectId: projectId,
+      };
+    });
+  }
   function handleStartAddProject() {
     setProjectState((prevState) => {
       return {
@@ -36,9 +45,22 @@ function App() {
       };
     });
   }
-  console.log(projectState);
+  function handleDeleteProject(id) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectProjectId: undefined,
+        projects: prevState.projects.filter((project) => {
+          return !(id === project.id);
+        }),
+      };
+    });
+  }
+  const currentProject = projectState.projects.find(
+    (item) => item.id === projectState.selectProjectId,
+  );
 
-  let content;
+  let content = <SelectedProject project={currentProject} onDelete={handleDeleteProject} />;
   if (projectState.selectProjectId === null)
     content = (
       <NewProject
@@ -54,6 +76,8 @@ function App() {
       <ProjectSidebar
         projectsProperties={projectState.projects}
         onAddProject={handleStartAddProject}
+        onSelectProject={handleSelectProject}
+        selectedId={projectState.selectProjectId}
       />
       {content}
     </main>
